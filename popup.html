@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DashQEC</title>
+  <style>
+    * { box-sizing: border-box }
+    body { width: 390px; margin: 0; padding: 16px; font: 14px/1.4 system-ui, sans-serif; color: #18283b; background: #f8fafc }
+    h1 { margin: 0; font-size: 22px } h2 { font-size: 15px; margin: 0 0 8px }
+    p { margin: 5px 0 10px } section, fieldset { border: 1px solid #d5dce5; border-radius: 8px; padding: 12px; margin: 12px 0; background: white }
+    label { display: block; margin: 6px 0 } .inline { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px }
+    textarea, select, input[type=text] { width: 100%; border: 1px solid #aab8c8; border-radius: 5px; padding: 7px; font: inherit; background: white; color: inherit }
+    textarea { resize: vertical } small { color: #506276; display: block } button { cursor: pointer; border: 1px solid #aab8c8; border-radius: 6px; padding: 8px 12px; background: white; color: inherit; font: inherit }
+    #start { width: 100%; background: #164d83; color: white; font-weight: 600; border: 0 } #status { overflow-wrap: anywhere; margin-top: 8px }
+    .exception { border-top: 1px solid #d5dce5; padding-top: 8px; margin-top: 8px } summary { cursor: pointer }
+  </style>
+</head>
+<body>
+  <h1>DashQEC</h1>
+  <small>Air University evaluation assistant</small>
+  <section>
+    <h2>Ratings</h2>
+    <label for="grade">Default rating</label>
+    <select id="grade">
+      <option value="1">A · Strongly agree</option><option value="2">B · Agree</option>
+      <option value="3">C · Disagree</option><option value="4">D · Strongly disagree</option>
+    </select>
+    <details style="margin-top:10px">
+      <summary>Per-item exceptions</summary>
+      <p><small>Use the exact dropdown name. Change its rating, replace its feedback, or skip it in a batch.</small></p>
+      <button id="sync" type="button">Load names from portal</button>
+      <datalist id="names"></datalist>
+      <div id="exceptions"></div>
+      <button id="add" type="button">Add exception</button>
+    </details>
+  </section>
+  <section id="targetSection" hidden>
+    <label for="targetTab">QEC tab to fill</label>
+    <select id="targetTab"></select>
+  </section>
+  <section>
+    <h2>Forms and feedback</h2>
+    <p><small>Select forms to fill. Write your own feedback, one line per question. Each line allows up to 100 characters. You can use {name}.</small></p>
+    <div id="feedback"></div>
+  </section>
+  <section>
+    <label class="inline"><input type="checkbox" id="auto"> Enable batch submission</label>
+    <small>Off by default. When enabled, Start submits the configured evaluations automatically. Check your ratings and feedback first.</small>
+  </section>
+  <button id="start" type="button">Fill for review</button>
+  <div id="status" role="status"></div>
+  <button id="report" type="button" style="margin-top:8px">View report</button>
+  <button id="fullSettings" type="button" style="margin-top:8px">Open settings in a tab</button>
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

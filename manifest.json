@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "DashQEC",
+  "version": "2.2.0",
+  "description": "Fill Air University QEC evaluations with your chosen ratings and feedback.",
+  "icons": { "16": "assets/favicon.png", "48": "assets/favicon.png", "128": "assets/favicon.png" },
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://portals.au.edu.pk/*"],
+  "action": { "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://portals.au.edu.pk/*"],
+    "js": ["core.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }]
+}
